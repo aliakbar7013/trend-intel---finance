@@ -5,23 +5,34 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
+    "postbuild": "node scripts/ping-search-engines.mjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "autoblog": "node scripts/run-batch.mjs",
+    "validate": "node scripts/validate-mdx.mjs"
   },
   "dependencies": {
+    "@google/genai": "^3.9.0",
+    "google-auth-library": "^11.4.0",
+    "gray-matter": "^4.0.3",
+    "next": "15.5.29",
+    "next-mdx-remote": "^6.0.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "next": "15.5.29"
+    "reading-time": "^1.5.0",
+    "remark-gfm": "^4.0.1",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "typescript": "^5",
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@tailwindcss/typography": "^0.5.20",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@tailwindcss/postcss": "^4",
-    "tailwindcss": "^4",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
-    "@eslint/eslintrc": "^3"
+    "tailwindcss": "^4",
+    "typescript": "^5"
   }
 }

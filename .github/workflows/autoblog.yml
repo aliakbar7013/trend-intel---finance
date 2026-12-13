@@ -1,0 +1,80 @@
+name: Trend Intel Daily Finance Autoblog
+
+on:
+  schedule:
+    # Triggers around 02:45 UTC (08:15 IST / 06:45 GST), then applies 0-145 min random jitter
+    - cron: '45 2 * * *'
+  workflow_dispatch:
+    inputs:
+      posts_per_run:
+        description: 'Number of briefings ("auto" for 1-3 random, or fixed integer)'
+        required: false
+        default: 'auto'
+
+permissions:
+  contents: write
+
+jobs:
+  publish-briefings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Apply randomized publishing jitter (scheduled runs only)
+        if: github.event_name == 'schedule'
+        run: |
+          JITTER_SECONDS=$((RANDOM % 8700))
+          echo "Sleeping ${JITTER_SECONDS}s (~$((JITTER_SECONDS / 60)) mins) to vary publish timestamp..."
+          sleep "${JITTER_SECONDS}"
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate & publish varied finance briefings
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          POSTS_PER_RUN: ${{ github.event.inputs.posts_per_run || 'auto' }}
+        run: npm run autoblog
+
+      - name: Validate MDX frontmatter, word count & WebP images
+        run: npm run validate
+
+      - name: Commit & push published briefings to main
+        id: git_push
+        run: |
+          git config user.name "Trend Intel"
+          git config user.email "editorial@trendintel.blog"
+          git add content/finance/ public/images/finance/
+          if git diff --staged --quiet; then
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+            echo "No new briefings generated."
+          else
+            git commit -m "chore(content): publish market briefings $(date -u +'%Y-%m-%d')"
+            git push origin main
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Syndicate newly published briefings to Telegram & X
+        if: steps.git_push.outputs.has_changes == 'true'
+        env:
+          NEXT_PUBLIC_SITE_URL: "https://trendintel.blog"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+        run: node scripts/share-social.mjs

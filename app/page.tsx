@@ -1,103 +1,115 @@
-import Image from "next/image";
+import Link from 'next/link';
+import { getAllPosts } from '@/lib/posts';
+import RegionalDeskBar from '@/components/RegionalDeskBar';
+import RegionFeed from '@/components/RegionFeed';
 
-export default function Home() {
+export default function HomePage() {
+  const posts = getAllPosts();
+  const leadPost = posts[0] || null;
+  const archivePosts = leadPost ? posts.slice(1) : [];
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div>
+      {/* Minimalist Swiss Hero Header */}
+      <section className="animate-fade-up bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 mb-8 shadow-xs">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF2FF] border border-indigo-200/80 text-xs font-semibold text-[#4F46E5] mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5] animate-beacon" />
+            <span>Daily Sourced Financial Intelligence</span>
+          </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.12] mb-4">
+            Clarity Across{' '}
+            <span className="text-[#4F46E5]">India, UAE &amp; Global</span> Capital Markets
+          </h1>
+
+          <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mb-6">
+            Primary-source market briefings, central bank policy breakdowns, and interactive
+            cross-border financial calculators built for investors and founders.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/tools"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold shadow-xs transition-all active:scale-95"
+            >
+              Launch Financial Calculators →
+            </Link>
+            <Link
+              href="/editorial-policy"
+              className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-medium border border-slate-200 transition-all"
+            >
+              Our Verification Standards
+            </Link>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+
+      <RegionalDeskBar posts={posts} />
+
+      {leadPost && (
+        <section aria-label="Featured briefing" className="animate-fade-up mb-10">
+          <div className="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-md transition-all grid grid-cols-1 lg:grid-cols-12">
+            <Link
+              href={`/blog/${leadPost.slug}`}
+              className="lg:col-span-7 relative aspect-video lg:aspect-auto bg-slate-100 overflow-hidden group"
+            >
+              <img
+                src={leadPost.image}
+                alt={leadPost.title}
+                className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+              />
+              <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-white/95 text-[#4F46E5] border border-indigo-200/80 backdrop-blur-sm shadow-xs">
+                Latest Lead Briefing • {leadPost.region}
+              </span>
+            </Link>
+
+            <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-2 text-xs text-slate-500 mb-3">
+                  <span className="font-bold text-[#4F46E5] uppercase tracking-wide">
+                    {leadPost.category}
+                  </span>
+                  <span>•</span>
+                  <time dateTime={leadPost.date}>
+                    {new Date(leadPost.date).toLocaleDateString('en-US', {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric',
+                    })}
+                  </time>
+                  <span>•</span>
+                  <span>{leadPost.readingTime}</span>
+                </div>
+
+                <Link href={`/blog/${leadPost.slug}`}>
+                  <h2 className="text-2xl font-extrabold text-slate-900 hover:text-[#4F46E5] transition-colors leading-snug mb-3">
+                    {leadPost.title}
+                  </h2>
+                </Link>
+
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed line-clamp-3 mb-5">
+                  {leadPost.description}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                <span className="text-xs font-medium text-slate-500">
+                  {leadPost.sources.length} verified primary sources
+                </span>
+                <Link
+                  href={`/blog/${leadPost.slug}`}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#EEF2FF] hover:bg-[#4F46E5] text-[#4F46E5] hover:text-white text-xs font-bold transition-colors"
+                >
+                  Read Full Report →
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <RegionFeed posts={archivePosts.length > 0 ? archivePosts : posts} />
     </div>
   );
 }
