@@ -3,12 +3,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllFinanceSlugs, getFinancePostBySlug } from "@/lib/finance";
+import SipCompoundCalculator from "@/components/tools/SipCompoundCalculator";
+import IndiaCapitalGainsCalculator from "@/components/tools/IndiaCapitalGainsCalculator";
+import RemittanceTaxCalculator from "@/components/tools/RemittanceTaxCalculator";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
 const mdxComponents = {
+  SipCompoundCalculator,
+  IndiaCapitalGainsCalculator,
+  RemittanceTaxCalculator,
   h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h2
       className="mt-10 mb-4 font-serif text-2xl font-bold tracking-tight text-stone-950"
